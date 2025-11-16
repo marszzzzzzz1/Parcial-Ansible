@@ -1,0 +1,24 @@
+- name: Configurar servidores web Nginx para el parcial de Marcia
+  hosts: webservers      # <--- o el nombre del grupo que tengas en inventory.ini
+  become: true
+  tasks:
+    - name: Actualizar cache de paquetes APT
+      apt:
+        update_cache: yes
+    - name: Instalar nginx
+      apt:
+        name: nginx
+        state: present
+    - name: Copiar la página personalizada de Marcia
+      copy:
+        src: site/index.html
+        dest: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: '0644'
+    - name: Asegurar que nginx esté corriendo y habilitado
+      service:
+        name: nginx
+        state: started
+        enabled: true
+
